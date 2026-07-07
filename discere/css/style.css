@@ -1,0 +1,703 @@
+/* ==========================================================================
+   DISCERE — Hoja de estilos principal
+   Proyecto: Lenguajes de Cuarta Generación — UNADECA
+
+   Estructura de cada página: nav simple (sin caja blanca) -> tarjeta clara
+   (título) -> tarjeta oscura (contenido real: tarjetas o tabla + botones).
+   Ambos colores conviven siempre en la misma página, no es un toggle.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Bootzy TM';
+  src: url('../fonts/BootzyTM.ttf') format('truetype');
+  font-weight: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/Poppins.ttf') format('truetype');
+  font-weight: normal;
+  font-display: swap;
+}
+
+/* Darker Grotesque se carga desde Google Fonts en includes/head.php
+   (el .ttf que tenías era solo el peso "Light" y no incluía los pesos
+   bold que usamos en títulos y nombres). Si alguna vez necesitas que
+   funcione sin internet, avísame y armamos un @font-face local con el
+   archivo correcto. */
+
+/* --- Variables de marca --------------------------------------------------- */
+:root {
+  --bg-pagina: #f4f4f3;
+  --bg-oscuro: #3a3a3a;
+  --verde: #a5ba5c;
+  --azul: #3171c6;
+  --azul-claro: #6f96c9;
+  --gris-claro: #d9d9d9;
+  --oscuro: #3a3a3a;
+  --azul-marino: #1c2331;
+  --blanco: #ffffff;
+
+  --texto: #1c1c1c;
+  --texto-sobre-oscuro: #f4f4f3;
+
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.10);
+  --radio: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-pagina);
+  color: var(--texto);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* --- Zonas de fondo: clara (fondo1) y oscura (fondo2) --------------------
+   Cada página tiene al menos una "zona clara". Solo Inicio agrega una
+   "zona oscura" después, con un fondo de fórmulas en tono más oscuro.
+   La tarjeta blanca flotante es SIEMPRE blanca en ambas zonas; lo que
+   cambia es el fondo de la página detrás de ella. */
+.zona-clara {
+  background-color: var(--bg-pagina);
+  background-image: url('../img/fondo1.png');
+  background-size: cover;
+  background-position: center top;
+}
+
+.zona-oscura {
+  background-color: var(--bg-oscuro);
+  background-image: url('../img/fondo2.png');
+  background-size: cover;
+  background-position: center top;
+  padding-bottom: 10px;
+}
+
+/* ==========================================================================
+   NAVBAR — simple, transparente, sin caja blanca de fondo
+   ========================================================================== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 40px 10px;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo .logo-personitas {
+  height: 24px;
+  width: auto;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 34px;
+}
+
+.navbar-links a {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--texto);
+}
+
+.navbar-links a.activo {
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+  }
+  .navbar-links {
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   TARJETA CLARA — título de cada página (Discere / Estudiantes / etc.)
+   ========================================================================== */
+.tarjeta-clara {
+  max-width: 1703px;
+  margin: 20px auto 40px;
+  background-color: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 40px;
+  text-align: center;
+}
+
+/* Modificador exclusivo para la tarjeta de título de Inicio (800px de alto) */
+.tarjeta-clara.tarjeta-inicio {
+  height: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarjeta-clara h1 {
+  font-family: 'Bootzy TM', 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 144px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.tarjeta-clara p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  margin-top: 12px;
+  opacity: 0.7;
+}
+
+.tarjeta-clara .imagen-libro {
+  width: 775px;
+  max-width: 100%;
+  margin: 24px auto 0;
+}
+
+@media (max-width: 700px) {
+  .tarjeta-clara h1 {
+    font-size: 52px;
+  }
+  .tarjeta-clara {
+    padding: 30px 20px;
+  }
+}
+
+/* ==========================================================================
+   TARJETA OSCURA — contenedor del contenido real de cada página
+   ========================================================================== */
+.tarjeta-oscura {
+  max-width: 1703px;
+  height: 800px;
+  margin: 40px auto;
+  background-color: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 36px 40px;
+  color: var(--texto);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   CUADROS DE ESTADÍSTICAS (Inicio)
+   ========================================================================== */
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.tarjeta-estadistica {
+  border-radius: 12px;
+  padding: 18px 18px;
+  color: #fff;
+}
+
+.tarjeta-estadistica svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.tarjeta-estadistica .numero {
+  font-family: 'Bootzy TM', 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.tarjeta-estadistica .descripcion {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+.tarjeta-estadistica.color-verde { background-color: var(--verde); }
+.tarjeta-estadistica.color-oscuro { background-color: #2c2c2c; }
+.tarjeta-estadistica.color-azul { background-color: var(--azul); }
+
+@media (max-width: 900px) {
+  .estadisticas { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .estadisticas { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   SECCIÓN DE CONTENIDO DENTRO DE LA TARJETA OSCURA
+   (tabla + botones de acción, o grilla de tarjetas + botón de agregar)
+   ========================================================================== */
+.fila-contenido {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.fila-contenido .columna-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+.fila-contenido .columna-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 230px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 800px) {
+  .fila-contenido {
+    flex-direction: column;
+  }
+  .fila-contenido .columna-acciones {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.tarjeta-oscura h2 {
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.boton-accion {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  color: #fff;
+  text-align: center;
+}
+
+.boton-accion.marino { background-color: var(--azul-marino); }
+.boton-accion.azul-claro { background-color: var(--azul-claro); }
+.boton-accion.verde { background-color: var(--verde); }
+
+/* --- Tabla de actividad reciente / calificaciones ------------------------- */
+.tabla-oscura {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--blanco);
+  color: var(--texto);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tabla-oscura th,
+.tabla-oscura td {
+  text-align: left;
+  padding: 10px 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.tabla-oscura th {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  opacity: 0.6;
+}
+
+.tabla-oscura .nombre-estudiante {
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.tabla-oscura .nota-final {
+  font-weight: 700;
+  color: #4c7a3d;
+}
+
+.tabla-oscura .numero-fila {
+  opacity: 0.5;
+  font-size: 12px;
+}
+
+.filtro-historial {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 100px;
+  padding: 8px 16px;
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+}
+
+.filtro-historial select {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.filtro-historial select option {
+  color: #000;
+}
+
+/* --- Variante clara del filtro y la tabla, para Calificaciones --------- */
+.filtro-historial-claro {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-pagina);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 100px;
+  padding: 8px 16px;
+  margin: 24px 0 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+}
+
+.filtro-historial-claro select {
+  border: none;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--texto);
+}
+
+.tabla-clara {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-clara th,
+.tabla-clara td {
+  padding: 13px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.tabla-clara th {
+  font-weight: 600;
+}
+
+.tabla-clara .nombre-estudiante {
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.tabla-clara .nota-final {
+  font-weight: 700;
+  color: #4c7a3d;
+}
+
+.tabla-clara .numero-fila {
+  opacity: 0.5;
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   TARJETAS DE PERSONA / MATERIA
+   Usadas dentro de una tarjeta clara única en Estudiantes y Materias
+   (sin caja oscura), ordenadas en filas fijas de 3 columnas y centradas.
+   ========================================================================== */
+.grilla-tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.grilla-tarjetas .tarjeta-persona {
+  flex: 0 0 451px;
+  min-height: 483px;
+  display: flex;
+  flex-direction: column;
+}
+
+.grilla-tarjetas .tarjeta-persona .foto {
+  flex: 1;
+  aspect-ratio: auto;
+}
+
+@media (max-width: 700px) {
+  .grilla-tarjetas .tarjeta-persona {
+    flex: 0 0 300px;
+    min-height: 340px;
+  }
+}
+
+.tarjeta-persona {
+  border-radius: 12px;
+  overflow: hidden;
+  color: #fff;
+  position: relative;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-persona .foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.tarjeta-persona .info {
+  padding: 14px 16px 18px;
+}
+
+.tarjeta-persona .nombre {
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tarjeta-persona .detalle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+.tarjeta-persona .acciones {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.tarjeta-persona .acciones button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.tarjeta-persona.color-gris { background-color: var(--gris-claro); color: #2c2c2c; }
+.tarjeta-persona.color-verde { background-color: var(--verde); }
+.tarjeta-persona.color-azul { background-color: var(--azul); }
+.tarjeta-persona.color-oscuro { background-color: #2c2c2c; }
+
+.tarjeta-persona.color-gris .acciones button {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #2c2c2c;
+}
+
+.boton-agregar-solo {
+  margin-top: 24px;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   MODALES (Agregar / Editar estudiante, materia, calificación)
+   ========================================================================== */
+.overlay-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.overlay-modal.activo {
+  display: flex;
+}
+
+.modal-contenido {
+  background-color: var(--bg-oscuro);
+  color: #fff;
+  border-radius: 18px;
+  padding: 32px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal-contenido .encabezado-modal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-contenido h3 {
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.cerrar-modal {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: inherit;
+  line-height: 1;
+}
+
+.campo-formulario {
+  margin-bottom: 16px;
+}
+
+.campo-formulario label {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+
+.campo-formulario input,
+.campo-formulario select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 100px;
+  border: none;
+  background-color: #d9d9d9;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+}
+
+.fila-dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.nota-final-auto {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px dashed var(--verde);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.nota-final-auto .etiqueta {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--verde);
+  font-weight: 600;
+}
+
+.nota-final-auto .valor {
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--verde);
+}
+
+.acciones-modal {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.acciones-modal button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 100px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.boton-cancelar {
+  background: #d9d9d9;
+  border: none;
+  color: #333;
+}
+
+.boton-guardar {
+  background: #d9d9d9;
+  border: none;
+  color: #333;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.pie-pagina {
+  text-align: center;
+  padding: 20px 20px 50px;
+}
+
+.pie-pagina img {
+  width: 50px;
+  margin: 0 auto 8px;
+  opacity: 0.6;
+}
+
+.pie-pagina p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  opacity: 0.5;
+}
